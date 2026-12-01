@@ -30,11 +30,11 @@
                            :nim [:nph]
                            :ocaml [:ocamlformat]
                            :python [:ruff_format]
-                           :racket [:myracketfmt]
+                           :racket [:racketfmt]
                            :roc [:roc]
                            :rust [:rustfmt]
-                           :scala [:myscalafmt]
-                           :scheme [:myracketfmt]
+                           :scala [:scalafmt]
+                           :scheme [:racketfmt]
                            :sh [:shfmt]
                            :swift [:swift]
                            :toml [:taplo]
@@ -42,7 +42,7 @@
                            :typescriptreact [:deno_fmt]
                            :v [:v]
                            :zig [:zigfmt]}
-        :formatters {:myracketfmt {:command "raco"
-                                   :args ["fmt" "--limit" "50"]}
-                     :myscalafmt {:command "scala"
-                                  :args ["fmt" "-F" "--stdin" "-F" "--stdout"]}}}}
+        :formatters {:racketfmt {:command "raco" :args ["fmt" "--limit" "50"]}
+                     :scalafmt {:command "scala"
+                                :args ["fmt" "-F" "--stdin" "-F" "--stdout"]}
+                     :roc {:command "roc" :args ["fmt" "--stdin"]}}}}

@@ -47,7 +47,7 @@
                                     :go
                                     :gomod
                                     :java
-                                    :ocaml]))
+                                    :roc]))
 
 [{1 "nvim-treesitter/nvim-treesitter-context" :cmd :TSContext :opts {}}
  {1 "nvim-treesitter/nvim-treesitter"
