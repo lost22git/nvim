@@ -7,7 +7,7 @@
                            :basilisp [:cljfmt]
                            :clojure [:cljfmt]
                            :crystal [:crystal]
-                           :css [:deno_fmt]
+                           :css [:bun]
                            :dart [:dart_format]
                            :dune [:format-dune-file]
                            :elixir [:mix]
@@ -16,11 +16,11 @@
                            :go [:gofmt :goimports]
                            :haskell [:ormolu]
                            :http [:kulala-fmt]
-                           :html [:deno_fmt]
+                           :html [:bun]
                            :janet [:janet-format]
                            :java [:google-java-format]
-                           :javascript [:deno_fmt]
-                           :javascriptreact [:deno_fmt]
+                           :javascript [:bun]
+                           :javascriptreact [:bun]
                            :json [:jq]
                            :julia [:runic]
                            :just [:just]
@@ -38,11 +38,14 @@
                            :sh [:shfmt]
                            :swift [:swift]
                            :toml [:taplo]
-                           :typescript [:deno_fmt]
-                           :typescriptreact [:deno_fmt]
+                           :typescript [:bun]
+                           :typescriptreact [:bun]
                            :v [:v]
                            :zig [:zigfmt]}
-        :formatters {:racketfmt {:command "raco" :args ["fmt" "--limit" "50"]}
+        :formatters {:bun {:command "bun"
+                           :args ["fmt" "$FILENAME"]
+                           :stdin false}
+                     :racketfmt {:command "raco" :args ["fmt" "--limit" "50"]}
+                     :roc {:command "roc" :args ["fmt" "--stdin"]}
                      :scalafmt {:command "scala"
-                                :args ["fmt" "-F" "--stdin" "-F" "--stdout"]}
-                     :roc {:command "roc" :args ["fmt" "--stdin"]}}}}
+                                :args ["fmt" "-F" "--stdin" "-F" "--stdout"]}}}}
