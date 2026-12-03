@@ -33,6 +33,11 @@
             (set vim.g.conjure#client#javascript#stdio#javascript_cmd "deno")
             (set vim.g.conjure#client#javascript#stdio#args "repl"))
 
+          (fn configure-bun []
+            (set vim.g.conjure#client#javascript#stdio#typescript_cmd "bun")
+            (set vim.g.conjure#client#javascript#stdio#javascript_cmd "bun")
+            (set vim.g.conjure#client#javascript#stdio#args "repl"))
+
           (fn conjure-change [ft repl]
             (case ft
               :scheme (vim.cmd :ConjureSchemeStop)
@@ -42,8 +47,10 @@
               [:scheme :chicken] (configure-chicken-scheme)
               [:javascript :nodejs] (configure-nodejs)
               [:javascript :deno] (configure-deno)
+              [:javascript :bun] (configure-bun)
               [:typescript :nodejs] (configure-nodejs)
-              [:typescript :deno] (configure-deno))
+              [:typescript :deno] (configure-deno)
+              [:typescript :bun] (configure-bun))
             (case ft
               :scheme (vim.cmd :ConjureSchemeStart)
               (where (or :javascript :typescript)) (vim.cmd :ConjureJavascriptStart)))
@@ -51,8 +58,8 @@
           (fn conjure-change-arg-cmp [ft]
             (case ft
               :scheme [:chez :chicken]
-              :javascript [:nodejs :deno]
-              :typescript [:nodejs :deno]))
+              :javascript [:nodejs :deno :bun]
+              :typescript [:nodejs :deno :bun]))
 
           (configure-chicken-scheme)
           (configure-nodejs)
@@ -94,7 +101,7 @@
                              :roc {:cmd "roc repl"}
                              :scala {:cmd "scala repl ."}
                              :swift {:cmd "swift repl"}
-                             :typescript {:cmd "deno repl"}
+                             :typescript {:cmd "bun repl"}
                              :v {:cmd "v repl"}}}
   :config (fn [_ opts]
             (call! :repl :setup opts)

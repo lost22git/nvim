@@ -30,6 +30,12 @@ local function _1_()
     vim.g["conjure#client#javascript#stdio#args"] = "repl"
     return nil
   end
+  local function configure_bun()
+    vim.g["conjure#client#javascript#stdio#typescript_cmd"] = "bun"
+    vim.g["conjure#client#javascript#stdio#javascript_cmd"] = "bun"
+    vim.g["conjure#client#javascript#stdio#args"] = "repl"
+    return nil
+  end
   local function conjure_change(ft, repl)
     if (ft == "scheme") then
       vim.cmd("ConjureSchemeStop")
@@ -47,10 +53,14 @@ local function _1_()
         configure_nodejs()
       elseif ((case_3_ == "javascript") and (case_4_ == "deno")) then
         configure_deno()
+      elseif ((case_3_ == "javascript") and (case_4_ == "bun")) then
+        configure_bun()
       elseif ((case_3_ == "typescript") and (case_4_ == "nodejs")) then
         configure_nodejs()
       elseif ((case_3_ == "typescript") and (case_4_ == "deno")) then
         configure_deno()
+      elseif ((case_3_ == "typescript") and (case_4_ == "bun")) then
+        configure_bun()
       else
       end
     end
@@ -66,9 +76,9 @@ local function _1_()
     if (ft == "scheme") then
       return {"chez", "chicken"}
     elseif (ft == "javascript") then
-      return {"nodejs", "deno"}
+      return {"nodejs", "deno", "bun"}
     elseif (ft == "typescript") then
-      return {"nodejs", "deno"}
+      return {"nodejs", "deno", "bun"}
     else
       return nil
     end
@@ -109,4 +119,4 @@ local function _16_(_, opts)
   vim.api.nvim_create_autocmd("FileType", {pattern = ftypes, callback = _17_})
   return create_keymaps(0)
 end
-return {{"Olical/conjure", keys = "<Leader>e", init = _1_}, {"pappasam/nvim-repl", cmd = "Repl", opts = {filetype_commands = {arturo = {cmd = "arturo --repl"}, basilisp = {cmd = "basilisp repl"}, crystal = {cmd = "crystal i"}, elixir = {cmd = "iex"}, flix = {cmd = "flix repl"}, haskell = {cmd = "ghci"}, java = {cmd = "jshell"}, koka = {cmd = "koka"}, kotlin = {cmd = "rlwrap kotlin -repl"}, lfe = {cmd = "lfe"}, lisp = {cmd = "rlwrap sbcl"}, nim = {cmd = "inim"}, ocaml = {cmd = "rlwrap ocaml"}, racket = {cmd = "rlwrap racket -i"}, raku = {cmd = "rlwrap raku"}, roc = {cmd = "roc repl"}, scala = {cmd = "scala repl ."}, swift = {cmd = "swift repl"}, typescript = {cmd = "deno repl"}, v = {cmd = "v repl"}}}, config = _16_}}
+return {{"Olical/conjure", keys = "<Leader>e", init = _1_}, {"pappasam/nvim-repl", cmd = "Repl", opts = {filetype_commands = {arturo = {cmd = "arturo --repl"}, basilisp = {cmd = "basilisp repl"}, crystal = {cmd = "crystal i"}, elixir = {cmd = "iex"}, flix = {cmd = "flix repl"}, haskell = {cmd = "ghci"}, java = {cmd = "jshell"}, koka = {cmd = "koka"}, kotlin = {cmd = "rlwrap kotlin -repl"}, lfe = {cmd = "lfe"}, lisp = {cmd = "rlwrap sbcl"}, nim = {cmd = "inim"}, ocaml = {cmd = "rlwrap ocaml"}, racket = {cmd = "rlwrap racket -i"}, raku = {cmd = "rlwrap raku"}, roc = {cmd = "roc repl"}, scala = {cmd = "scala repl ."}, swift = {cmd = "swift repl"}, typescript = {cmd = "bun repl"}, v = {cmd = "v repl"}}}, config = _16_}}
