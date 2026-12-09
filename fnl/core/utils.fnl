@@ -1,4 +1,4 @@
-(import-macros {: has! : on! : nvomap!} :config.macros)
+(import-macros {: has! : nvomap!} :config.macros)
 
 (local M {})
 

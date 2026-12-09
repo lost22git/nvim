@@ -41,7 +41,6 @@
                                     :typescript
                                     ;;
                                     :commonlisp
-                                    :scheme
                                     :clojure
                                     :crystal
                                     :go
