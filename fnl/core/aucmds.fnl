@@ -15,10 +15,10 @@
                                                               vim.bo.filetype)))
                              (set vim.bo.fileformat :unix))})
 
-(on! :TextYankPost
+(on! [:TextYankPost :TextPutPost]
      {:desc "Highlight yanked text"
       :pattern "*"
-      :callback #(vim.hl.on_yank {:higroup :Visual :timeout 200})})
+      :callback #(vim.hl.hl_op {:higroup :Visual :timeout 200})})
 
 (on! :BufReadPost
      {:desc "Restore cursor position"
@@ -69,12 +69,6 @@
                                                 "[e" "]e" :http_request $.buf)})
 
 ;; === CLOJURE ===
-
-(on! :FileType
-     {:desc "[Clojure] add keymaps for Goto prev/next (comment)"
-      :pattern [:clojure :janet]
-      :callback #(create_keymaps_for_goto_entry "\\v(^\\(comment|^#_)" "[C"
-                                                "]C" :comment_form $.buf)})
 
 (fn start-clojure-nrepl-server [args]
   (let [clj_opts (if (string.match args "%-M:")

@@ -4,9 +4,6 @@
   :keys [{1 "<Tab>i" 2 "<Cmd>IBLToggle<CR>" :mode [:n :v] :desc "[IBL] Toggle"}]}
  {1 "mbbill/undotree"
   :keys [{1 :<Leader>u 2 "<CMD>UndotreeToggle<CR>" :desc "[undotree] Toggle"}]}
- {1 "Wansmer/treesj"
-  :opts {:use_default_keymaps false}
-  :keys [{1 "<Leader>j" 2 "<Cmd>TSJToggle<CR>" :desc "[treesj] SplitJoin"}]}
  {1 "aaronik/treewalker.nvim"
   :opts {:highlight true :highlight_duration 300 :highlight_group :Visual}
   :keys (let [data [[:sh :Left]

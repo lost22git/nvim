@@ -11,9 +11,9 @@ local function _2_()
 end
 vim.api.nvim_create_autocmd("FileType", {desc = "Set fileformat to unix", pattern = "*", callback = _2_})
 local function _4_()
-  return vim.hl.on_yank({higroup = "Visual", timeout = 200})
+  return vim.hl.hl_op({higroup = "Visual", timeout = 200})
 end
-vim.api.nvim_create_autocmd("TextYankPost", {desc = "Highlight yanked text", pattern = "*", callback = _4_})
+vim.api.nvim_create_autocmd({"TextYankPost", "TextPutPost"}, {desc = "Highlight yanked text", pattern = "*", callback = _4_})
 local function _5_()
   return vim.cmd("silent! normal! g`\"zv")
 end
@@ -60,10 +60,6 @@ local function _16_(_241)
   return create_keymaps_for_goto_entry("\\v^<(HEAD|GET|POST|PUT|PATCH|DELETE|OPTION)>", "[e", "]e", "http_request", _241.buf)
 end
 vim.api.nvim_create_autocmd("FileType", {desc = "[Http] add keymaps for Goto prev/next http request", pattern = {"http", "rest", "hurl"}, callback = _16_})
-local function _17_(_241)
-  return create_keymaps_for_goto_entry("\\v(^\\(comment|^#_)", "[C", "]C", "comment_form", _241.buf)
-end
-vim.api.nvim_create_autocmd("FileType", {desc = "[Clojure] add keymaps for Goto prev/next (comment)", pattern = {"clojure", "janet"}, callback = _17_})
 local function start_clojure_nrepl_server(args)
   local clj_opts
   if string.match(args, "%-M:") then
@@ -77,54 +73,54 @@ local function start_clojure_nrepl_server(args)
   local cmd = string.format("clj -Sdeps %s %s -e %s -e %s", deps, clj_opts, extra_opts, cider_opts)
   return vim.cmd(("0tabnew | term " .. cmd))
 end
-local function _19_(_241)
-  local function _21_(_20_)
-    local args = _20_.args
+local function _18_(_241)
+  local function _20_(_19_)
+    local args = _19_.args
     return start_clojure_nrepl_server(args)
   end
-  return vim.api.nvim_buf_create_user_command(_241.buf, "Clj", _21_, {nargs = "*"})
+  return vim.api.nvim_buf_create_user_command(_241.buf, "Clj", _20_, {nargs = "*"})
 end
-vim.api.nvim_create_autocmd("FileType", {desc = "[Clojure] add `Clj` user command for starting Clojure nREPL server", pattern = "clojure", callback = _19_})
-local function _22_(_241)
-  local function _23_()
+vim.api.nvim_create_autocmd("FileType", {desc = "[Clojure] add `Clj` user command for starting Clojure nREPL server", pattern = "clojure", callback = _18_})
+local function _21_(_241)
+  local function _22_()
     return vim.cmd(("0tabnew | term " .. "basilisp nrepl-server"))
   end
-  return vim.api.nvim_buf_create_user_command(_241.buf, "Basilisp", _23_, {nargs = "*"})
+  return vim.api.nvim_buf_create_user_command(_241.buf, "Basilisp", _22_, {nargs = "*"})
 end
-vim.api.nvim_create_autocmd("FileType", {desc = "[Basilisp] add `Basilisp` user command for starting Basilisp nrepl server", pattern = "clojure", callback = _22_})
-local function _24_(_241)
-  local function _25_()
+vim.api.nvim_create_autocmd("FileType", {desc = "[Basilisp] add `Basilisp` user command for starting Basilisp nrepl server", pattern = "clojure", callback = _21_})
+local function _23_(_241)
+  local function _24_()
     return vim.cmd(("0tabnew | term " .. "cljgo nrepl"))
   end
-  return vim.api.nvim_buf_create_user_command(_241.buf, "Cljgo", _25_, {nargs = "*"})
+  return vim.api.nvim_buf_create_user_command(_241.buf, "Cljgo", _24_, {nargs = "*"})
 end
-vim.api.nvim_create_autocmd("FileType", {desc = "[Cljgo] add `Cljgo` user command for starting Cljgo nrepl server", pattern = "clojure", callback = _24_})
-local function _26_(_241)
-  local function _27_()
+vim.api.nvim_create_autocmd("FileType", {desc = "[Cljgo] add `Cljgo` user command for starting Cljgo nrepl server", pattern = "clojure", callback = _23_})
+local function _25_(_241)
+  local function _26_()
     return vim.cmd(("0tabnew | term " .. "janet-netrepl"))
   end
-  return vim.api.nvim_buf_create_user_command(_241.buf, "Janet", _27_, {nargs = "*"})
+  return vim.api.nvim_buf_create_user_command(_241.buf, "Janet", _26_, {nargs = "*"})
 end
-vim.api.nvim_create_autocmd("FileType", {desc = "[Janet] add `Janet` user command for starting janet-netrepl server", pattern = "janet", callback = _26_})
-local function _28_(_241)
-  local function _29_()
+vim.api.nvim_create_autocmd("FileType", {desc = "[Janet] add `Janet` user command for starting janet-netrepl server", pattern = "janet", callback = _25_})
+local function _27_(_241)
+  local function _28_()
     return vim.cmd(("0tabnew | term " .. "jolt nrepl-server"))
   end
-  return vim.api.nvim_buf_create_user_command(_241.buf, "Jolt", _29_, {nargs = "*"})
+  return vim.api.nvim_buf_create_user_command(_241.buf, "Jolt", _28_, {nargs = "*"})
 end
-vim.api.nvim_create_autocmd("FileType", {desc = "[Jolt] add `Jolt` user command for starting Cljgo nrepl server", pattern = "clojure", callback = _28_})
-local function _30_(_241)
-  local function _31_()
+vim.api.nvim_create_autocmd("FileType", {desc = "[Jolt] add `Jolt` user command for starting Cljgo nrepl server", pattern = "clojure", callback = _27_})
+local function _29_(_241)
+  local function _30_()
     return vim.cmd(("0tabnew | term " .. "sbcl --eval \"(ql:quickload :swank)\" --eval \"(swank:create-server :dont-close t)\""))
   end
-  return vim.api.nvim_buf_create_user_command(_241.buf, "SBCL", _31_, {nargs = "*"})
+  return vim.api.nvim_buf_create_user_command(_241.buf, "SBCL", _30_, {nargs = "*"})
 end
-vim.api.nvim_create_autocmd("FileType", {desc = "[SBCL] add `SBCL` user command for starting swank server", pattern = "lisp", callback = _30_})
-local function _32_()
-  local function _34_(_33_)
-    local args = _33_.args
+vim.api.nvim_create_autocmd("FileType", {desc = "[SBCL] add `SBCL` user command for starting swank server", pattern = "lisp", callback = _29_})
+local function _31_()
+  local function _33_(_32_)
+    local args = _32_.args
     return vim.cmd(("tabnew | exe 'r !" .. args .. "' | Man!"))
   end
-  return vim.api.nvim_create_user_command("Help", _34_, {nargs = "*"})
+  return vim.api.nvim_create_user_command("Help", _33_, {nargs = "*"})
 end
-return vim.api.nvim_create_autocmd("UIEnter", {desc = "add `Help` user command", once = true, callback = _32_})
+return vim.api.nvim_create_autocmd("UIEnter", {desc = "add `Help` user command", once = true, callback = _31_})

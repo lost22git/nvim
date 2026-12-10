@@ -3,7 +3,7 @@
 
 (fn base []
   (nmap! "U" "<C-r>" {:desc "Redo"})
-  (nmap! "<BS><BS>" "<Cmd>noh<CR>" {:desc "Cancel highlight"})
+  (nmap! "<BS><BS>" "<Cmd>noh<CR>" {:desc "Clear highlights"})
   (nmap! "=" "<C-a>" {:desc "Increment number"})
   (nmap! "-" "<C-x>" {:desc "Decrement number"})
   (nmap! "x" "\"_x" {:desc "Delete char to blackhold"})
@@ -16,13 +16,11 @@
   (vmap! "<" "<gv" {:desc "Indent left"})
   (vmap! ">" ">gv" {:desc "Indent right"})
   (vmap! "<C-c>" "\"+y" {:desc "Yank to clipboard"})
-  (nvmap! "`" "q" {:desc "The old `q`"})
-  (nvmap! "q" "<Nop>")
-  (nvmap! "qq" "<Cmd>q<CR>" {:desc "Quit Neovim"})
-  (nvmap! "Q" "<Cmd>q!<CR>" {:desc "Quit Neovim forcely"})
   (nvmap! "<C-s>" "<Cmd>w<CR>" {:desc "Save buffer"})
   (nvmap! "<C-v>" "\"+p" {:desc "Paste from clipboard"})
   (nvmap! "<C-x>" "<Cmd>bd<CR>" {:desc "Delete buffer"})
+  (nvomap! "<C-a>" "gg<S-v>G" {:desc "Select all"})
+  ;; window operations
   (nvmap! "<C-h>" "<C-w>h" {:desc "Focus left window"})
   (nvmap! "<C-k>" "<C-w>k" {:desc "Focus up window"})
   (nvmap! "<C-j>" "<C-w>j" {:desc "Focus down window"})
@@ -32,11 +30,19 @@
   (nvmap! "<C-M-j>" "<C-w>+" {:desc "Resize window"})
   (nvmap! "<C-M-k>" "<C-w>-" {:desc "Resize window"})
   (nvmap! "<C-M-g>" "<C-w>=" {:desc "Resize window"})
-  (nvomap! "<C-a>" "gg<S-v>G" {:desc "Select all"})
+  ;; 
   (nvomap! "H" "^" {:desc "Goto line head"})
   (nvomap! "L" "$" {:desc "Goto line tail"})
   (nvomap! "mm" "%" {:desc "The old `%`"})
   (tmap! "<Esc><Esc>" "<C-\\><C-n>" {:desc "Escape terminal mode"}))
+
+(fn multicursor []
+  (fn clear-multicursor []
+    (local mc_ns (vim.api.nvim_create_namespace "nvim.multicursor"))
+    (vim.api.nvim_buf_clear_namespace 0 mc_ns 0 -1))
+
+  (nmap! "<BS>q" clear-multicursor
+         {:desc "Clear all cursors of current buffer"}))
 
 (fn messages []
   (fn create_messages_buf []
@@ -52,6 +58,7 @@
   (nvmap! "<Leader>m" create_messages_buf {:desc "Messages"}))
 
 (base)
+(multicursor)
 (messages)
 
 (local M {})
