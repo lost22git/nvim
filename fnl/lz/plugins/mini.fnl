@@ -5,7 +5,8 @@
   :config (fn []
             (call! :mini.icons :setup)
             (MiniIcons.mock_nvim_web_devicons))}
- {1 "nvim-mini/mini.cursorword" :lazy false :opts {}}
+ ;; same as tpope's `[e` and `]e` with dot repeat, but keep highlights after moving
+ ;; so still keep this plugin
  {1 "nvim-mini/mini.move" :lazy false :opts {}}
  {1 "nvim-mini/mini.files"
   :lazy false
