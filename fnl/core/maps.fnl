@@ -3,24 +3,23 @@
 
 (fn base []
   (nmap! "U" "<C-r>" {:desc "Redo"})
-  (nmap! "<BS><BS>" "<Cmd>noh<CR>" {:desc "Clear highlights"})
-  (nmap! "=" "<C-a>" {:desc "Increment number"})
-  (nmap! "-" "<C-x>" {:desc "Decrement number"})
+  (nmap! "\\\\" "<Cmd>noh<CR>" {:desc "Clear highlights"})
   (nmap! "x" "\"_x" {:desc "Delete char to blackhold"})
-  (nmap! "<Tab>b" "<Cmd>b #<CR>" {:desc "Buffer recent"})
-  (nmap! "[<Tab>" "<Cmd>tabprevious<CR>" {:desc "Tab prev"})
-  (nmap! "]<Tab>" "<Cmd>tabnext<CR>" {:desc "Tab next"})
-  (nmap! "[<S-Tab>" "<Cmd>tabfirst<CR>" {:desc "Tab first"})
-  (nmap! "]<S-Tab>" "<Cmd>tablast<CR>" {:desc "Tab last"})
   (imap! "<C-v>" "<Esc>\"+pa" {:desc "Paste from clipboard"})
   (vmap! "<" "<gv" {:desc "Indent left"})
   (vmap! ">" ">gv" {:desc "Indent right"})
   (vmap! "<C-c>" "\"+y" {:desc "Yank to clipboard"})
   (nvmap! "<C-s>" "<Cmd>w<CR>" {:desc "Save buffer"})
   (nvmap! "<C-v>" "\"+p" {:desc "Paste from clipboard"})
-  (nvmap! "<C-x>" "<Cmd>bd<CR>" {:desc "Delete buffer"})
-  (nvomap! "<C-a>" "gg<S-v>G" {:desc "Select all"})
-  ;; window operations
+  ;; buffer
+  (nmap! "<Tab>b" "<Cmd>b #<CR>" {:desc "Buffer recent"})
+  (nvmap! "\\b" "<Cmd>bd<CR>" {:desc "Delete buffer"})
+  ;; tab
+  (nmap! "[<Tab>" "<Cmd>tabprevious<CR>" {:desc "Tab prev"})
+  (nmap! "]<Tab>" "<Cmd>tabnext<CR>" {:desc "Tab next"})
+  (nmap! "[<S-Tab>" "<Cmd>tabfirst<CR>" {:desc "Tab first"})
+  (nmap! "]<S-Tab>" "<Cmd>tablast<CR>" {:desc "Tab last"})
+  ;; window
   (nvmap! "<C-h>" "<C-w>h" {:desc "Focus left window"})
   (nvmap! "<C-k>" "<C-w>k" {:desc "Focus up window"})
   (nvmap! "<C-j>" "<C-w>j" {:desc "Focus down window"})
@@ -34,15 +33,14 @@
   (nvomap! "H" "^" {:desc "Goto line head"})
   (nvomap! "L" "$" {:desc "Goto line tail"})
   (nvomap! "mm" "%" {:desc "The old `%`"})
-  (tmap! "<Esc><Esc>" "<C-\\><C-n>" {:desc "Escape terminal mode"}))
+  (tmap! "<C-\\><C-\\>" "<C-\\><C-n>" {:desc "Escape terminal mode"}))
 
 (fn multicursor []
   (fn clear-multicursor []
     (local mc_ns (vim.api.nvim_create_namespace "nvim.multicursor"))
     (vim.api.nvim_buf_clear_namespace 0 mc_ns 0 -1))
 
-  (nmap! "<BS>q" clear-multicursor
-         {:desc "Clear all cursors of current buffer"}))
+  (nmap! "\\q" clear-multicursor {:desc "Clear all cursors of current buffer"}))
 
 (fn messages []
   (fn create_messages_buf []
