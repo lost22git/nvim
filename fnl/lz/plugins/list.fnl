@@ -18,7 +18,10 @@
                 {1 "<"
                  2 #(call! :quicker :collapse)
                  :desc "[quicker] Collapse context"}]}}
- {1 "mikavilpas/yazi.nvim" :cmd :Yazi :opts {}}
+ {1 "mikavilpas/yazi.nvim"
+  :cmd :Yazi
+  :keys [{1 "~" 2 ":Yazi" :desc "[yazi] toggle"}]
+  :opts {}}
  {1 "ibhagwan/fzf-lua"
   :opts {:fzf_colors true
          :winopts {:backdrop vim.g.zz.backdrop :preview {:hidden true}}}
