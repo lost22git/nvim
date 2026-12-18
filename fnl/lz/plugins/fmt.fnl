@@ -27,6 +27,7 @@
                            :kotlin [:ktfmt]
                            :lisp [:cljfmt]
                            :lua [:stylua]
+                           :moonbit [:moonbit]
                            :nim [:nph]
                            :ocaml [:ocamlformat]
                            :python [:ruff_format]
@@ -45,6 +46,9 @@
         :formatters {:bun {:command "bun"
                            :args ["fmt" "$FILENAME"]
                            :stdin false}
+                     :moonbit {:command "moon"
+                               :args ["fmt" "$FILENAME"]
+                               :stdin false}
                      :racketfmt {:command "raco" :args ["fmt" "--limit" "50"]}
                      :roc {:command "roc" :args ["fmt" "--stdin"]}
                      :scalafmt {:command "scala"

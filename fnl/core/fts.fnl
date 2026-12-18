@@ -10,6 +10,8 @@
                                :kk :koka
                                :lfe :lfe
                                :lpy :clojure
+                               :mbt :moonbit
+                               :mbtx :moonbit
                                :postcss :postcss
                                :v :v
                                :vsh :v}})
@@ -27,5 +29,6 @@
   au FileType just setlocal commentstring=#\\ %s
   au FileType koka setlocal commentstring=//\\ %s
   au FileType lfe setlocal commentstring=;\\ %s
+  au FileType moonbit setlocal commentstring=//\\ %s
   au FileType pony setlocal commentstring=//\\ %s
 ")

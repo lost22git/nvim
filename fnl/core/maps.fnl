@@ -45,7 +45,7 @@
 (fn messages []
   (fn create_messages_buf []
     (local bufid (vim.api.nvim_create_buf false true))
-    (tset vim.bo bufid :filetype "messages")
+    (set (. vim.bo bufid :filetype) "messages")
     (local text (vim.split (vim.fn.execute "messages" "silent") "\n"))
     (vim.api.nvim_buf_set_text bufid 0 0 0 0 text)
     (vim.cmd (.. "horizontal sbuffer " bufid))

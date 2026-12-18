@@ -12,6 +12,13 @@
                                                :generate false
                                                :generate_from_json false
                                                :queries "queries/nvim"}})
+                          ;; moonbit
+                          (set parsers.moonbit
+                               {:install_info {:url "https://github.com/moonbitlang/tree-sitter-moonbit"
+                                               :files ["src/parser.c"
+                                                       "src/scanner.c"]
+                                               :branch "main"
+                                               :queries "queries"}})
                           nil)}))
 
 (fn install_langs []
@@ -41,8 +48,8 @@
                                     :typescript
                                     ;;
                                     :commonlisp
+                                    :scheme
                                     :clojure
-                                    :crystal
                                     :go
                                     :gomod
                                     :java

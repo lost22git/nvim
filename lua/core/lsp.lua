@@ -41,6 +41,7 @@ local function _8_(_241)
 end
 lsp_with_server("elixir-ls", _8_)
 vim.lsp.config("flix", {cmd = {"flix", "lsp"}, filetypes = {"flix"}, root_markers = {"flix.toml"}})
+vim.lsp.config("moonbit", {cmd = {"moon", "lsp", "--stdio"}, filetypes = {"moonbit"}, root_markers = {"moon.mod"}})
 vim.lsp.config("nim_langserver", {settings = {nim = {inlayHints = {exceptionHints = {enable = false}}}}})
 vim.lsp.config("raku_navigator", {cmd = {"raku-navigator", "--stdio"}})
 vim.lsp.config("roc", {cmd = {"roc", "experimental-lsp"}, filetypes = {"roc"}, root_markers = {"main.roc", ".git"}})

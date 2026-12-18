@@ -51,6 +51,11 @@
                        :filetypes [:flix]
                        :root_markers [:flix.toml]})
 
+;; moonbit
+(vim.lsp.config :moonbit {:cmd ["moon" "lsp" "--stdio"]
+                          :filetypes [:moonbit]
+                          :root_markers ["moon.mod"]})
+
 ;; nim
 (vim.lsp.config :nim_langserver
                 {:settings {:nim {:inlayHints {:exceptionHints {:enable false}}}}})
